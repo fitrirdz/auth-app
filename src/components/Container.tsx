@@ -3,7 +3,7 @@ import { colors } from '../theme/colors';
 import { spacing } from '../theme/spacing';
 import { LinearGradient } from 'expo-linear-gradient';
 
-export default function Container({ children }: any) {
+export default function Container({ children }: { children: React.ReactNode }) {
   return (
     <LinearGradient
       colors={['#eef2ff', '#717cfc']}

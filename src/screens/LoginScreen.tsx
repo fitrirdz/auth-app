@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAuth } from '../context/AuthContext';
 import Container from '../components/Container';
 import Input from '../components/Input';
@@ -7,8 +8,11 @@ import Button from '../components/Button';
 import { colors } from '../theme/colors';
 import { spacing } from '../theme/spacing';
 import { validateEmail } from '../utils/validation';
+import { RootStackParamList } from '../navigation/AppNavigator';
 
-export default function LoginScreen({ navigation }: any) {
+type LoginScreenProps = NativeStackScreenProps<RootStackParamList, 'Login'>;
+
+export default function LoginScreen({ navigation }: LoginScreenProps) {
   const { login } = useAuth();
 
   const [email, setEmail] = useState('');
@@ -39,7 +43,7 @@ export default function LoginScreen({ navigation }: any) {
     try {
       await new Promise((res) => setTimeout(res, 600)); // simulate API
       await login(email, password);
-    } catch (e: any) {
+    } catch {
       setErrors((prev) => ({
         ...prev,
         password: 'Invalid email or password',

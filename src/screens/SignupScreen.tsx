@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Text } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAuth } from '../context/AuthContext';
 import Container from '../components/Container';
 import Input from '../components/Input';
 import Button from '../components/Button';
 import { colors } from '../theme/colors';
 import { spacing } from '../theme/spacing';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import {
   validateName,
   validateEmail,
@@ -13,7 +15,9 @@ import {
   validateConfirmPassword,
 } from '../utils/validation';
 
-export default function SignupScreen({ navigation }: any) {
+type SignupScreenProps = NativeStackScreenProps<RootStackParamList, 'Signup'>;
+
+export default function SignupScreen({ navigation }: SignupScreenProps) {
   const { signup } = useAuth();
 
   const [name, setName] = useState('');
@@ -55,10 +59,11 @@ export default function SignupScreen({ navigation }: any) {
     try {
       await new Promise((res) => setTimeout(res, 600)); // simulate API
       await signup(name, email, password);
-    } catch (e: any) {
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : 'Signup failed';
       setErrors((prev) => ({
         ...prev,
-        email: e.message,
+        email: message,
       }));
     } finally {
       setLoading(false);
