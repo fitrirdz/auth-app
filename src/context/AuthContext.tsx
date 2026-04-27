@@ -1,51 +1,103 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import mockUsers from '../data/users.json';
 
 type User = {
   name: string;
   email: string;
+  password: string;
 };
 
 type AuthContextType = {
   user: User | null;
   login: (email: string, password: string) => Promise<void>;
   signup: (name: string, email: string, password: string) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 
 export const AuthProvider = ({ children }: any) => {
   const [user, setUser] = useState<User | null>(null);
+  const [users, setUsers] = useState<User[]>([]);
 
   useEffect(() => {
-    loadUser();
+    init();
   }, []);
 
-  const loadUser = async () => {
-    const stored = await AsyncStorage.getItem('user');
-    if (stored) setUser(JSON.parse(stored));
+  const init = async () => {
+    await loadUsers();
+    await loadCurrentUser();
   };
 
+  // 🔹 Load all users (JSON + AsyncStorage)
+  const loadUsers = async () => {
+    try {
+      const stored = await AsyncStorage.getItem('users');
+      const parsed = stored ? JSON.parse(stored) : [];
+
+      setUsers([...mockUsers, ...parsed]);
+    } catch (error) {
+      console.log('Error loading users:', error);
+    }
+  };
+
+  // 🔹 Load logged-in user
+  const loadCurrentUser = async () => {
+    try {
+      const stored = await AsyncStorage.getItem('currentUser');
+      if (stored) setUser(JSON.parse(stored));
+    } catch (error) {
+      console.log('Error loading current user:', error);
+    }
+  };
+
+  // 🔹 Login
   const login = async (email: string, password: string) => {
-    const stored = await AsyncStorage.getItem('user');
-    if (!stored) throw new Error('User not found');
+    const found = users.find(
+      (u) => u.email === email && u.password === password,
+    );
 
-    const parsed = JSON.parse(stored);
-    if (parsed.email !== email) throw new Error('Invalid credentials');
+    if (!found) {
+      throw new Error('Invalid email or password');
+    }
 
-    setUser(parsed);
+    setUser(found);
+    await AsyncStorage.setItem('currentUser', JSON.stringify(found));
   };
 
-  const signup = async (name: string, email: string) => {
-    const newUser = { name, email };
-    await AsyncStorage.setItem('user', JSON.stringify(newUser));
-    setUser(newUser);
+  // 🔹 Signup
+  const signup = async (name: string, email: string, password: string) => {
+    const exists = users.find((u) => u.email === email);
+
+    if (exists) {
+      throw new Error('Email already registered');
+    }
+
+    const newUser: User = { name, email, password };
+
+    try {
+      const stored = await AsyncStorage.getItem('users');
+      const parsed = stored ? JSON.parse(stored) : [];
+
+      const updatedUsers = [...parsed, newUser];
+
+      await AsyncStorage.setItem('users', JSON.stringify(updatedUsers));
+
+      // update local state
+      setUsers((prev) => [...prev, newUser]);
+      setUser(newUser);
+
+      await AsyncStorage.setItem('currentUser', JSON.stringify(newUser));
+    } catch (error) {
+      console.log('Error saving user:', error);
+    }
   };
 
+  // 🔹 Logout
   const logout = async () => {
-    await AsyncStorage.removeItem('user');
     setUser(null);
+    await AsyncStorage.removeItem('currentUser');
   };
 
   return (
