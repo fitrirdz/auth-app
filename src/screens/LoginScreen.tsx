@@ -37,9 +37,7 @@ export default function LoginScreen({ navigation }: any) {
     setLoading(true);
 
     try {
-      // optional delay to simulate real API loading --- IGNORE ---
-      await new Promise((res) => setTimeout(res, 600));
-
+      await new Promise((res) => setTimeout(res, 600)); // simulate API
       await login(email, password);
     } catch (e: any) {
       setErrors((prev) => ({
@@ -55,14 +53,26 @@ export default function LoginScreen({ navigation }: any) {
     <Container>
       <Text
         style={{
-          fontSize: 24,
-          fontWeight: 'bold',
+          fontSize: 26,
+          fontFamily: 'Inter_700Bold',
           color: colors.text,
           marginBottom: spacing.lg,
           textAlign: 'center',
         }}
       >
-        Login
+        Welcome Back 👋
+      </Text>
+
+      <Text
+        style={{
+          fontSize: 14,
+          fontFamily: 'Inter_400Regular',
+          color: '#6B7280',
+          textAlign: 'center',
+          marginBottom: spacing.lg,
+        }}
+      >
+        Please login to continue
       </Text>
 
       <Input

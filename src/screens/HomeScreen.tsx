@@ -11,6 +11,7 @@ export default function HomeScreen() {
 
   return (
     <Container>
+      {/* Header Section */}
       <View
         style={{
           alignItems: 'center',
@@ -18,7 +19,7 @@ export default function HomeScreen() {
         }}
       >
         <Ionicons
-          name='happy-outline'
+          name='sparkles-outline'
           size={64}
           color={colors.primary}
           style={{ marginBottom: spacing.sm }}
@@ -26,15 +27,27 @@ export default function HomeScreen() {
 
         <Text
           style={{
-            fontSize: 22,
-            fontWeight: 'bold',
+            fontSize: 26,
+            fontFamily: 'Inter_700Bold',
             color: colors.text,
           }}
         >
-          Welcome 👋
+          Hello, {user?.name} 👋
+        </Text>
+
+        <Text
+          style={{
+            fontSize: 14,
+            fontFamily: 'Inter_400Regular',
+            color: '#6B7280',
+            marginTop: 4,
+          }}
+        >
+          You are successfully logged in
         </Text>
       </View>
 
+      {/* User Info Card */}
       <View
         style={{
           backgroundColor: colors.white,
@@ -49,9 +62,9 @@ export default function HomeScreen() {
       >
         <Text
           style={{
+            fontFamily: 'Inter_600SemiBold',
             color: colors.text,
             marginBottom: spacing.sm,
-            fontWeight: '600',
           }}
         >
           Name
@@ -59,6 +72,7 @@ export default function HomeScreen() {
 
         <Text
           style={{
+            fontFamily: 'Inter_400Regular',
             color: colors.text,
             marginBottom: spacing.md,
           }}
@@ -68,17 +82,25 @@ export default function HomeScreen() {
 
         <Text
           style={{
+            fontFamily: 'Inter_600SemiBold',
             color: colors.text,
             marginBottom: spacing.sm,
-            fontWeight: '600',
           }}
         >
           Email
         </Text>
 
-        <Text style={{ color: colors.text }}>{user?.email}</Text>
+        <Text
+          style={{
+            fontFamily: 'Inter_400Regular',
+            color: colors.text,
+          }}
+        >
+          {user?.email}
+        </Text>
       </View>
 
+      {/* Logout Button */}
       <Button title='Logout' onPress={logout} />
     </Container>
   );
