@@ -1,18 +1,19 @@
 import { View } from 'react-native';
 import { colors } from '../theme/colors';
 import { spacing } from '../theme/spacing';
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function Container({ children }: any) {
   return (
-    <View
+    <LinearGradient
+      colors={['#eef2ff', '#717cfc']}
       style={{
         flex: 1,
-        backgroundColor: colors.background,
         padding: spacing.md,
         justifyContent: 'center',
       }}
     >
-      {children}
-    </View>
+      <View>{children}</View>
+    </LinearGradient>
   );
 }

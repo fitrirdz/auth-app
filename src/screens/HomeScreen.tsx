@@ -4,6 +4,7 @@ import Container from '../components/Container';
 import Button from '../components/Button';
 import { colors } from '../theme/colors';
 import { spacing } from '../theme/spacing';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function HomeScreen() {
   const { user, logout } = useAuth();
@@ -12,36 +13,73 @@ export default function HomeScreen() {
     <Container>
       <View
         style={{
-          backgroundColor: colors.white,
-          padding: spacing.lg,
-          borderRadius: 12,
-          shadowColor: '#000',
-          shadowOpacity: 0.05,
-          shadowRadius: 10,
-          elevation: 3,
+          alignItems: 'center',
+          marginBottom: spacing.lg,
         }}
       >
+        <Ionicons
+          name='happy-outline'
+          size={64}
+          color={colors.primary}
+          style={{ marginBottom: spacing.sm }}
+        />
+
         <Text
           style={{
-            fontSize: 20,
+            fontSize: 22,
             fontWeight: 'bold',
             color: colors.text,
-            marginBottom: spacing.sm,
           }}
         >
           Welcome 👋
         </Text>
-
-        <Text style={{ color: colors.text, marginBottom: spacing.sm }}>
-          Name: {user?.name}
-        </Text>
-
-        <Text style={{ color: colors.text, marginBottom: spacing.lg }}>
-          Email: {user?.email}
-        </Text>
-
-        <Button title='Logout' onPress={logout} />
       </View>
+
+      <View
+        style={{
+          backgroundColor: colors.white,
+          padding: spacing.lg,
+          borderRadius: 16,
+          shadowColor: '#000',
+          shadowOpacity: 0.08,
+          shadowRadius: 12,
+          elevation: 4,
+          marginBottom: spacing.lg,
+        }}
+      >
+        <Text
+          style={{
+            color: colors.text,
+            marginBottom: spacing.sm,
+            fontWeight: '600',
+          }}
+        >
+          Name
+        </Text>
+
+        <Text
+          style={{
+            color: colors.text,
+            marginBottom: spacing.md,
+          }}
+        >
+          {user?.name}
+        </Text>
+
+        <Text
+          style={{
+            color: colors.text,
+            marginBottom: spacing.sm,
+            fontWeight: '600',
+          }}
+        >
+          Email
+        </Text>
+
+        <Text style={{ color: colors.text }}>{user?.email}</Text>
+      </View>
+
+      <Button title='Logout' onPress={logout} />
     </Container>
   );
 }
