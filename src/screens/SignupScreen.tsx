@@ -20,6 +20,7 @@ export default function SignupScreen({ navigation }: any) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const [errors, setErrors] = useState({
     name: '',
@@ -49,13 +50,20 @@ export default function SignupScreen({ navigation }: any) {
   const handleSignup = async () => {
     if (!validate()) return;
 
+    setLoading(true);
+
     try {
+      // optional delay to simulate real API loading --- IGNORE ---
+      await new Promise((res) => setTimeout(res, 600));
+
       await signup(name, email, password);
     } catch (e: any) {
       setErrors((prev) => ({
         ...prev,
         email: e.message,
       }));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -103,7 +111,7 @@ export default function SignupScreen({ navigation }: any) {
         error={errors.confirmPassword}
       />
 
-      <Button title='Signup' onPress={handleSignup} />
+      <Button title='Signup' onPress={handleSignup} loading={loading} />
 
       <Button
         title='Go to Login'
